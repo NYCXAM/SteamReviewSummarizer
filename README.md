@@ -2,7 +2,7 @@
 
 Find recurring praise and complaints in a Steam game's reviews, then follow each finding back to the reviews it cites. The results separate recent player reception from older reviews when Steam provides comparable counts.
 
-**[Try the live app](https://steamreviewsummarizer.maxcai.dev/)** · [Portfolio write-up](https://maxcai.dev/)
+**[Try the live app](https://steamreviewsummarizer.maxcai.dev/?ref=github)** · [Portfolio write-up](https://maxcai.dev/?ref=github)
 
 Start with **Portal 2**, or enter a game name, Steam app ID, or store link.
 
