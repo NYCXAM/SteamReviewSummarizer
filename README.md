@@ -1,15 +1,21 @@
-# SteamReviewSummarizer
-1. Arthur You submitted: UID 119732830
-2. Arthur You (119732830) and Max Cai (119823026)
-3. Summarizes a Steam game's reviews using Steam and OpenAI APIs with other small details
-4. https://youtu.be/mIrd2-wrx7Q
-5. 
-Steam API: https://store.steampowered.com/api/
-(API documentation here: https://steamcommunity.com/dev)
-OpenAPI link is in .env file
-(API documentation here: https://openai.com/api/)
-6. ayou@terpmail.umd.edu
-7. https://steamreviewsummarizer.onrender.com/
+# Steam Review Summarizer
+
+Find recurring praise and complaints in a Steam game's reviews, then follow each finding back to the reviews it cites. The results separate recent player reception from older reviews when Steam provides comparable counts.
+
+**[Try the live app](https://steamreviewsummarizer.maxcai.dev/)** · [Portfolio write-up](https://maxcai.dev/)
+
+Start with **Portal 2**, or enter a game name, Steam app ID, or store link.
+
+## How an analysis works
+
+1. **Resolve the game.** Search Steam by title or use an app ID directly.
+2. **Queue the work.** Express returns a stable `/games/<app-id>` URL as soon as the analysis is queued. Concurrent requests for the same game share one job instead of repeating the same API calls.
+3. **Build the result.** The worker samples and deduplicates recent and helpful reviews, then uses structured model output to extract themes with review references. A separate comparison uses Steam's date-filtered review counts and is omitted when those counts are missing or inconsistent.
+4. **Reuse and refresh.** MongoDB persists jobs and completed analyses. Results remain available at the same URL and become eligible for refresh after 24 hours. Unfinished jobs can resume after a service restart.
+
+The summary reflects a **sample**, not every Steam review. Source links let readers check the evidence for a finding.
+
+Co-built by **Arthur You and Max Cai**. Stack: Node.js, Express, MongoDB, Steam APIs, OpenAI API, Docker Compose, and Caddy.
 
 ## Run locally
 
@@ -30,17 +36,6 @@ running directly. The MongoDB user needs read/write and index creation
 permissions in `MainDB`. Older results remain readable from `GameInfo`.
 New jobs and their results live in `AnalysisJobs`, which the app initializes
 on startup.
-
-Search by game name and pick a match, or enter a Steam App ID or store URL.
-Game name search uses Steam's Store Search endpoint. An App ID or a store
-link bypasses this lookup if the endpoint is unavailable.
-
-An analysis gets a stable `/games/<app-id>` link as soon as it is queued.
-The result compares Steam's date-filtered counts for the last 30 days with
-earlier reviews. The text summary uses a smaller, deduplicated sample of
-helpful and recent reviews. Each displayed finding links to sampled Steam
-reviews that the model cited. The app omits comparisons when Steam's
-counts are missing or inconsistent.
 
 ## Deploy to a VPS
 
